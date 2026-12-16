@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101018">
+  <title>The Last Survivor</title>
+  <style>
+*{box-sizing:border-box} :root{color-scheme:dark;--bg:#0c0c13;--panel:#171722;--line:#303044;--muted:#a5a5b8;--gold:#e6b65b;--red:#d85b65;--green:#70c99b}
+body{margin:0;background:radial-gradient(ellipse at top,#242033 0,#0c0c13 55%);color:#f5f2ed;font-family:Inter,system-ui,Arial,sans-serif;min-height:100vh}
+.shell{max-width:900px;margin:auto;padding:24px 16px 40px}.brand{display:flex;align-items:center;gap:14px;margin:8px 0 28px}.sigil{width:48px;height:48px;border:1px solid var(--gold);border-radius:14px;display:grid;place-items:center;color:var(--gold);font-size:26px}.brand h1{font-size:clamp(20px,4vw,30px);letter-spacing:2px;margin:0}.brand p,.eyebrow{font-size:10px;letter-spacing:2px;color:var(--gold);margin:5px 0 0}.panel,.subpanel{background:rgba(23,23,34,.94);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px;box-shadow:0 12px 35px #0003}.subpanel{margin:0;background:#11111a;padding:16px}h2{margin:5px 0 12px;font-size:22px}h3{font-size:15px;margin:16px 0 10px}.muted,.hint{color:var(--muted);font-size:13px;line-height:1.5}.hint{margin-bottom:14px}.grid{display:grid;gap:14px}.two{grid-template-columns:repeat(2,minmax(0,1fr))}label{display:block;font-size:12px;color:var(--muted);margin:12px 0}input,select{display:block;width:100%;margin-top:6px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#0c0c13;color:white;font-size:15px;min-width:0}button{border:1px solid #4b4b61;background:#29293a;color:#fff;padding:11px 15px;border-radius:10px;font-weight:650;cursor:pointer}button:disabled{opacity:.4;cursor:not-allowed}button.primary{background:linear-gradient(120deg,#a66b2e,#d5a94e);border:0;color:#160f08}button.secondary{background:#34344a}button.danger{border-color:#713b43;color:#ff9ca3}.small{padding:8px 10px;font-size:12px}.status{min-height:18px;color:var(--gold);font-size:13px}.hidden{display:none!important}.roombar,.section-head,.room-actions,.button-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.roomcode{display:block;font-size:27px;letter-spacing:5px;color:var(--gold);margin-top:4px}.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:6px 10px;font-size:11px;color:var(--muted)}.pill.host{color:var(--gold);border-color:#80653b}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0}.stats div{background:#101019;border:1px solid var(--line);border-radius:12px;padding:12px}.stats span{display:block;color:var(--muted);font-size:11px}.stats b{display:block;margin-top:5px}.players{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.player{border:1px solid var(--line);background:#11111a;border-radius:12px;padding:12px;min-width:0}.player-top{display:flex;justify-content:space-between;gap:8px;align-items:center}.player-name{font-weight:700;overflow-wrap:anywhere}.hearts{color:#ff6978;letter-spacing:3px;white-space:nowrap}.player-meta{font-size:11px;color:var(--muted);margin-top:7px}.player-controls{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}.player-controls button{padding:6px 8px;font-size:11px}.role-list{display:grid;gap:6px;margin:12px 0}.role-row{display:flex;justify-content:space-between;gap:10px;padding:9px 11px;border-radius:9px;background:#101019;font-size:12px}.my-role{padding:16px;background:#101019;border:1px solid #66502e;border-radius:12px;color:var(--gold);font-size:18px;font-weight:750;margin:12px 0}.my-role small{display:block;color:var(--muted);font-size:12px;font-weight:400;margin-top:8px;line-height:1.5}.section-head{margin-bottom:12px}footer{text-align:center;color:#77778a;font-size:11px;padding:8px}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#29293a;border:1px solid var(--line);padding:12px 16px;border-radius:12px;box-shadow:0 8px 25px #0008;max-width:90vw;font-size:13px}
+@media(max-width:620px){.two{grid-template-columns:1fr}.players{grid-template-columns:1fr}.panel{padding:16px}.room-actions{justify-content:flex-start}.stats div{padding:9px}.button-row button{flex:1 1 42%}}
+
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="brand">
+      <div class="sigil">✦</div>
+      <div><h1>THE LAST SURVIVOR</h1><p>TRUST NO ONE. SURVIVE TO THE END.</p></div>
+    </header>
+
+    <section id="setup" class="panel">
+      <h2>Enter the game</h2>
+      <p class="muted">Create a room as Game Master, or join a friend's room using their code.</p>
+      <div class="grid two">
+        <div class="subpanel">
+          <h3>Create room</h3>
+          <label>Your GM name<input id="gmName" maxlength="18" placeholder="Game Master"></label>
+          <button id="createBtn" class="primary">Create room</button>
+        </div>
+        <div class="subpanel">
+          <h3>Join room</h3>
+          <label>Your player name<input id="playerName" maxlength="18" placeholder="Enter your name"></label>
+          <label>Room code<input id="roomCodeInput" maxlength="6" placeholder="6-character code" autocapitalize="characters"></label>
+          <button id="joinBtn">Join room</button>
+        </div>
+      </div>
+      <p id="setupStatus" class="status" aria-live="polite"></p>
+    </section>
+
+    <section id="room" class="hidden">
+      <div class="roombar panel">
+        <div><span class="eyebrow">ROOM CODE</span><strong id="roomCodeDisplay" class="roomcode">------</strong></div>
+        <div class="room-actions"><span id="connectionState" class="pill">Connecting…</span><button id="copyCodeBtn" class="small">Copy code</button><button id="leaveBtn" class="small danger">Leave</button></div>
+      </div>
+
+      <section id="gmPanel" class="panel hidden">
+        <div class="section-head"><div><span class="eyebrow">HOST CONTROL</span><h2>Game Master dashboard</h2></div><span class="pill host">HOST</span></div>
+        <div class="stats">
+          <div><span>Phase</span><b id="gmPhase">Lobby</b></div>
+          <div><span>Round</span><b id="gmRound">0</b></div>
+          <div><span>Players</span><b id="playerCount">0 / 8</b></div>
+        </div>
+        <div class="button-row">
+          <button id="startBtn" class="primary">Assign roles & start</button>
+          <button id="nightBtn">Night phase</button>
+          <button id="dayBtn">Day phase</button>
+          <button id="votingBtn">Voting phase</button>
+          <button id="nextRoundBtn">Next round</button>
+        </div>
+        <p class="hint">The GM can see every role. Players can only see their own role.</p>
+        <div id="gmRoleList" class="role-list"></div>
+        <h3>Player controls</h3>
+        <div id="gmPlayers" class="players"></div>
+        <h3>Voting results</h3>
+        <div id="voteResults" class="muted">No votes yet.</div>
+        <button id="resolveVotesBtn" class="secondary">Resolve votes</button>
+      </section>
+
+      <section class="panel">
+        <div class="section-head"><div><span class="eyebrow">LIVE ROOM</span><h2>Players</h2></div><span id="phasePill" class="pill">Lobby</span></div>
+        <div id="playersList" class="players"></div>
+        <p id="lobbyMessage" class="muted"></p>
+      </section>
+
+      <section id="playerPanel" class="panel hidden">
+        <span class="eyebrow">YOUR PRIVATE INFORMATION</span>
+        <h2>Your character</h2>
+        <div id="myRole" class="my-role">Waiting for the Game Master to start…</div>
+        <div id="votingBox" class="hidden">
+          <h3>Cast your vote</h3>
+          <p class="muted">Choose one living player. Your vote is private.</p>
+          <select id="voteTarget"><option value="">Choose a player</option></select>
+          <button id="submitVoteBtn" class="primary">Submit vote</button>
+          <p id="voteStatus" class="status"></p>
+        </div>
+      </section>
+    </section>
+    <footer>Private roles are stored separately from the public player list. Do not share your room code publicly.</footer>
+  </main>
+  <div id="toast" class="toast hidden"></div>
+  <script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getDatabase, ref, get, set, update, onValue, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+/*
+  STEP 1: Replace the values below with your Firebase project's web app config.
+  Firebase Console -> Project settings -> Your apps -> Web app.
+*/
+const firebaseConfig = {
+  apiKey: "PASTE_API_KEY_HERE",
+  authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
+  databaseURL: "PASTE_REALTIME_DATABASE_URL_HERE",
+  projectId: "PASTE_PROJECT_ID",
+  storageBucket: "PASTE_PROJECT_ID.appspot.com",
+  messagingSenderId: "PASTE_MESSAGING_SENDER_ID",
+  appId: "PASTE_APP_ID"
+};
+
+const $ = id => document.getElementById(id);
+const state = { app:null, auth:null, db:null, uid:null, code:null, isHost:false, roomData:null, unsubs:[], busy:false };
+const ROLES = [
+  {name:"Guardian",team:"Good",power:"Divine Protection"},
+  {name:"Puppet Master",team:"Good",power:"Vote Manipulation"},
+  {name:"Detective",team:"Good",power:"Cross Examination"},
+  {name:"Psychologist",team:"Good",power:"Mind Reading"},
+  {name:"Hacker",team:"Good",power:"System Glitch"},
+  {name:"Assassin",team:"Evil",power:"Silent Strike"},
+  {name:"Assassin",team:"Evil",power:"Silent Strike"},
+  {name:"Joker",team:"Neutral",power:"Reverse Fate"}
+];
+
+function say(message, target="setupStatus"){ $(target).textContent=message; }
+function toast(message){ $("toast").textContent=message; $("toast").classList.remove("hidden"); setTimeout(()=> $("toast").classList.add("hidden"),2600); }
+function cleanName(value){ return value.trim().replace(/[<>]/g,"").slice(0,18); }
+function roomRef(path=""){ return ref(state.db, `rooms/${state.code}${path ? "/"+path : ""}`); }
+function randomCode(){ return Math.random().toString(36).slice(2,8).toUpperCase(); }
+function shuffle(list){ const a=[...list]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+function showRoom(){ $("setup").classList.add("hidden"); $("room").classList.remove("hidden"); $("roomCodeDisplay").textContent=state.code; $("gmPanel").classList.toggle("hidden",!state.isHost); $("playerPanel").classList.toggle("hidden",state.isHost); }
+function clearListeners(){ state.unsubs.forEach(fn=>fn()); state.unsubs=[]; }
+
+async function init(){
+  if(firebaseConfig.apiKey.startsWith("PASTE_")) { say("Setup needed: add your Firebase config in app.js. Follow README.txt."); $("createBtn").disabled=true; $("joinBtn").disabled=true; return; }
+  try{
+    state.app=initializeApp(firebaseConfig); state.auth=getAuth(state.app); state.db=getDatabase(state.app);
+    await signInAnonymously(state.auth);
+    onAuthStateChanged(state.auth,user=>{ if(user){state.uid=user.uid;$("connectionState").textContent="Connected";} });
+  }catch(e){ say("Connection setup failed: "+e.message); }
+}
+
+async function createRoom(){
+  const name=cleanName($("gmName").value)||"Game Master";
+  if(!state.uid) return say("Still connecting. Try again in a moment.");
+  $("createBtn").disabled=true;
+  try{
+    let code="", exists=true;
+    for(let i=0;i<8&&exists;i++){code=randomCode(); const snap=await get(ref(state.db,`rooms/${code}/meta`)); exists=snap.exists();}
+    if(exists) throw new Error("Could not create a unique room. Try again.");
+    state.code=code;state.isHost=true;
+    await set(roomRef("meta/hostUid"),state.uid);
+    await update(roomRef("meta"),{hostName:name,status:"waiting",phase:"Lobby",round:0,createdAt:Date.now()});
+    showRoom(); subscribeRoom(); toast("Room created. Share the code with 8 players.");
+  }catch(e){say(e.message);}
+  finally{$("createBtn").disabled=false;}
+}
+
+async function joinRoom(){
+  const name=cleanName($("playerName").value);
+  const code=$("roomCodeInput").value.trim().toUpperCase();
+  if(!name) return say("Enter your player name.");
+  if(!/^[A-Z0-9]{6}$/.test(code)) return say("Enter a valid 6-character room code.");
+  if(!state.uid) return say("Still connecting. Try again in a moment.");
+  $("joinBtn").disabled=true;
+  try{
+    const metaSnap=await get(ref(state.db,`rooms/${code}/meta`));
+    if(!metaSnap.exists()) throw new Error("Room not found. Check the code.");
+    const meta=metaSnap.val();
+    if(meta.status!=="waiting") throw new Error("This game has already started.");
+    const playersSnap=await get(ref(state.db,`rooms/${code}/players`));
+    const players=playersSnap.val()||{};
+    if(players[state.uid]) throw new Error("You have already joined this room.");
+    if(Object.keys(players).length>=8) throw new Error("Room is full. Maximum 8 players.");
+    state.code=code;state.isHost=false;
+    await set(roomRef(`players/${state.uid}`),{uid:state.uid,name,hearts:2,alive:true,joinedAt:Date.now()});
+    showRoom();subscribeRoom();toast("Joined room successfully!");
+  }catch(e){say(e.message);}
+  finally{$("joinBtn").disabled=false;}
+}
+
+function subscribeRoom(){
+  clearListeners();
+  state.unsubs.push(onValue(roomRef("meta"),snap=>{
+    if(!snap.exists()){toast("Room was closed.");leaveRoom(false);return;}
+    state.roomData=snap.val();
+    $("gmPhase").textContent=state.roomData.phase;
+    $("gmRound").textContent=state.roomData.round;
+    $("phasePill").textContent=state.roomData.phase;
+    $("lobbyMessage").textContent=state.roomData.status==="waiting"?"Waiting for the Game Master to start. 8 players are required.":"Game in progress.";
+    if(!state.isHost) $("votingBox").classList.toggle("hidden",state.roomData.phase!=="Voting"||state.roomData.status!=="started");
+  }));
+  state.unsubs.push(onValue(roomRef("players"),snap=>{
+    const players=snap.val()||{};
+    renderPlayers(players);
+    $("playerCount").textContent=`${Object.keys(players).length} / 8`;
+    $("startBtn").disabled=!state.isHost||Object.keys(players).length!==8||state.roomData?.status!=="waiting";
+    renderVoteTargets(players);
+  }));
+  if(state.isHost){
+    state.unsubs.push(onValue(roomRef("private"),snap=>renderGMroles(snap.val()||{})));
+    state.unsubs.push(onValue(roomRef("votes"),snap=>renderVotes(snap.val()||{})));
+  }else{
+    state.unsubs.push(onValue(roomRef(`private/${state.uid}`),snap=>renderMyRole(snap.val())));
+    state.unsubs.push(onValue(roomRef(`votes/${state.uid}`),snap=>{
+      $("voteStatus").textContent=snap.exists()?"Vote submitted. You can change it until voting closes.":"";
+    }));
+  }
+}
+
+function renderPlayers(players){
+  const entries=Object.values(players).sort((a,b)=>a.joinedAt-b.joinedAt);
+  const html=entries.map(p=>`<div class="player"><div class="player-top"><span class="player-name">${escapeHtml(p.name)}</span><span class="hearts">${p.alive?"♥".repeat(Math.max(0,p.hearts))+"♡".repeat(Math.max(0,2-p.hearts)):"ELIMINATED"}</span></div><div class="player-meta">${p.alive?"Alive":"Out"} ${state.isHost?"· "+p.uid.slice(0,6):""}</div>${state.isHost?`<div class="player-controls"><button data-heart="${p.uid}" data-change="-1">− heart</button><button data-heart="${p.uid}" data-change="1">+ heart</button><button data-eliminate="${p.uid}">Eliminate</button></div>`:""}</div>`).join("");
+  $("playersList").innerHTML=html||'<p class="muted">No players have joined yet.</p>';
+  if(state.isHost) $("gmPlayers").innerHTML=html||'<p class="muted">Waiting for players…</p>';
+  document.querySelectorAll("[data-heart]").forEach(btn=>btn.onclick=()=>changeHeart(btn.dataset.heart,Number(btn.dataset.change)));
+  document.querySelectorAll("[data-eliminate]").forEach(btn=>btn.onclick=()=>eliminate(btn.dataset.eliminate));
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
+async function startGame(){
+  const snap=await get(roomRef("players"));const players=snap.val()||{};
+  if(Object.keys(players).length!==8) return toast("Exactly 8 players must join first.");
+  if(state.roomData?.status!=="waiting") return;
+  const shuffled=shuffle(ROLES), ids=shuffle(Object.keys(players));
+  const updates={};
+  ids.forEach((uid,i)=>{updates[`private/${uid}`]={role:shuffled[i].name,team:shuffled[i].team,power:shuffled[i].power};});
+  updates["meta/status"]="started";updates["meta/phase"]="Night";updates["meta/round"]=1;
+  await update(roomRef(),updates);
+  toast("Roles assigned privately. Game started!");
+}
+function renderGMroles(privateData){
+  const playersCache=window.__playersCache||{};
+  const rows=Object.entries(privateData).map(([uid,r])=>`<div class="role-row"><span>${escapeHtml(playersCache[uid]?.name||uid.slice(0,6))}</span><b>${escapeHtml(r.role)} · ${escapeHtml(r.team)}</b></div>`).join("");
+  $("gmRoleList").innerHTML=rows||'<p class="muted">Roles will appear here after the game starts.</p>';
+}
+function renderMyRole(data){
+  if(!data){$("myRole").textContent="Waiting for the Game Master to start…";return;}
+  $("myRole").innerHTML=`${escapeHtml(data.role)} <small>${escapeHtml(data.team)} Team<br>Power: ${escapeHtml(data.power)}<br>Keep your role secret.</small>`;
+}
+async function setPhase(phase){
+  if(!state.isHost)return;
+  await update(roomRef("meta"),{phase});
+  if(phase==="Voting") await clearVotes();
+}
+async function nextRound(){
+  if(!state.isHost)return;
+  const m=(await get(roomRef("meta"))).val();
+  await update(roomRef("meta"),{round:(m.round||0)+1,phase:"Night"});
+  await clearVotes();
+}
+async function clearVotes(){
+  const snap=await get(roomRef("players"));
+  const players=snap.val()||{};
+  const updates={};
+  Object.keys(players).forEach(uid=>{updates[`votes/${uid}`]=null;});
+  if(Object.keys(updates).length) await update(roomRef(),updates);
+}
+async function changeHeart(uid,delta){
+  const snap=await get(roomRef(`players/${uid}`));if(!snap.exists())return;
+  const p=snap.val(), hearts=Math.max(0,Math.min(2,(p.hearts??2)+delta));
+  await update(roomRef(`players/${uid}`),{hearts,alive:hearts>0});
+}
+async function eliminate(uid){
+  const snap=await get(roomRef(`players/${uid}`));if(!snap.exists())return;
+  await update(roomRef(`players/${uid}`),{hearts:0,alive:false});
+}
+function renderGMrolesWithPlayers(){ }
+function renderVoteTargets(players){
+  window.__playersCache=players;
+  if(state.isHost)return;
+  const current=$("voteTarget").value;
+  $("voteTarget").innerHTML='<option value="">Choose a player</option>'+Object.entries(players).filter(([uid,p])=>uid!==state.uid&&p.alive).map(([uid,p])=>`<option value="${uid}">${escapeHtml(p.name)}</option>`).join("");
+  if([...$("voteTarget").options].some(o=>o.value===current))$("voteTarget").value=current;
+  $("votingBox").classList.toggle("hidden",state.roomData?.phase!=="Voting"||!state.roomData||state.roomData.status!=="started");
+}
+async function submitVote(){
+  const target=$("voteTarget").value;
+  if(!target)return say("Choose a player first.","voteStatus");
+  await set(roomRef(`votes/${state.uid}`),{targetUid:target,round:state.roomData?.round||1,submittedAt:Date.now()});
+  say("Vote submitted privately.","voteStatus");
+}
+function renderVotes(votes){
+  const counts={};Object.values(votes).forEach(v=>{counts[v.targetUid]=(counts[v.targetUid]||0)+1;});
+  const players=window.__playersCache||{};
+  const rows=Object.entries(counts).map(([uid,n])=>`<div>${escapeHtml(players[uid]?.name||"Player")} — ${n} vote(s)</div>`).join("");
+  $("voteResults").innerHTML=rows||"No votes yet.";
+}
+async function resolveVotes(){
+  const [vs,ps]=await Promise.all([get(roomRef("votes")),get(roomRef("players"))]);
+  const votes=vs.val()||{},players=ps.val()||{},counts={};
+  Object.values(votes).forEach(v=>{counts[v.targetUid]=(counts[v.targetUid]||0)+1;});
+  const sorted=Object.entries(counts).sort((a,b)=>b[1]-a[1]);
+  if(!sorted.length)return toast("No votes have been submitted.");
+  if(sorted.length>1&&sorted[0][1]===sorted[1][1]){await clearVotes();return toast("Voting tie. No heart lost.");}
+  const target=sorted[0][0],p=players[target];
+  if(p){const hearts=Math.max(0,(p.hearts??2)-1);await update(roomRef(`players/${target}`),{hearts,alive:hearts>0});}
+  await clearVotes();
+  toast("Voting resolved. Target lost one heart.");
+}
+async function leaveRoom(removeSelf=true){
+  clearListeners();
+  if(removeSelf&&state.code&&!state.isHost){try{await remove(roomRef(`players/${state.uid}`));}catch{}}
+  state.code=null;state.isHost=false;state.roomData=null;
+  $("room").classList.add("hidden");$("setup").classList.remove("hidden");
+}
+$("createBtn").onclick=createRoom;
+$("joinBtn").onclick=joinRoom;
+$("startBtn").onclick=startGame;
+$("nightBtn").onclick=()=>setPhase("Night");
+$("dayBtn").onclick=()=>setPhase("Day");
+$("votingBtn").onclick=()=>setPhase("Voting");
+$("nextRoundBtn").onclick=nextRound;
+$("resolveVotesBtn").onclick=resolveVotes;
+$("submitVoteBtn").onclick=submitVote;
+$("copyCodeBtn").onclick=async()=>{try{await navigator.clipboard.writeText(state.code);toast("Room code copied.");}catch{toast("Room code: "+state.code);}};
+$("leaveBtn").onclick=()=>leaveRoom(true);
+init();
+
+  </script>
+</body>
+</html>
